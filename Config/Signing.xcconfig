@@ -1,0 +1,5 @@
+// Shared signing config. Do not put a team ID in this file.
+// To sign with your own team, create Config/Local.xcconfig (ignored by git):
+//     DEVELOPMENT_TEAM = YOURTEAMID
+// Without it, the app is signed to run locally.
+#include? "Local.xcconfig"
