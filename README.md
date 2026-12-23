@@ -7,6 +7,16 @@ So I made my own (ﾉ>ω<)ﾉ
 ## Features: A cute cat that types with you!
 <img width="498" height="306" alt="LeftHandDown" src="https://github.com/user-attachments/assets/eeec1031-8ebc-4c9f-88e8-43ff73663785" />
 
+## Download
+You need macOS 15.3 or later.
+
+1. Download [BongoCatTyping.zip](https://github.com/yukicoder0509/BongoCat/releases/latest/download/BongoCatTyping.zip) and unzip it.
+2. Move `BongoCatTyping.app` to your `Applications` folder and open it.
+3. macOS will block the app the first time, because it isn't notarized by Apple. Close the warning, go to `System Settings` -> `Privacy & Security`, scroll down, and click `Open Anyway`.
+4. When macOS asks for **Input Monitoring** access, turn on `BongoCatTyping` in `System Settings` -> `Privacy & Security` -> `Input Monitoring`. If macOS offers to quit and reopen the app, accept.
+
+After an update, you may need to allow Input Monitoring again. If the cat doesn't react, see [Troubleshooting](#troubleshooting).
+
 ## How to build the project
 1. Download the source code from this repository.
 2. Install Xcode if you don't have it yet.
