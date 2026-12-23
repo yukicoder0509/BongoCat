@@ -1,34 +1,46 @@
 # Bongo Cat - Typing Companion (for Mac)
-Inspired by the Steam game: Bongo Cat https://store.steampowered.com/app/3419430/Bongo_Cat/
+Inspired by the Steam game Bongo Cat: https://store.steampowered.com/app/3419430/Bongo_Cat/
 
-But it only supports Windows QQ
+But it only supports Windows 😭
 
-So I made my own one (ﾉ>ω<)ﾉ
+So I made my own (ﾉ>ω<)ﾉ
 ## Features: A cute cat that types with you!
 <img width="498" height="306" alt="LeftHandDown" src="https://github.com/user-attachments/assets/eeec1031-8ebc-4c9f-88e8-43ff73663785" />
 
 ## How to build the project
 1. Download the source code from this repository.
-2. Use Xcode to open it. (you may need to download Xcode and install the Mac Developer Tools in Xcode)
-3. Open this project via Xcode (you may select the folder in Xcode, or double-click the `BongoCatTyping.xcodeproj`)
-4. Build the project
-   - Find `Product` section in the top bar of Xcode <img width="727" height="35" alt="圖片" src="https://github.com/user-attachments/assets/f99a7c86-6c3e-42cf-b09c-a0c21239122d" />
-   - Click `Build` in the `Product` menu. Then it will build the app.
+2. Install Xcode if you don't have it yet.
+3. Open the project in Xcode (select the folder in Xcode, or double-click `BongoCatTyping.xcodeproj`).
+4. Build the project.
+   - Find the `Product` menu in the top bar of Xcode. <img width="727" height="35" alt="圖片" src="https://github.com/user-attachments/assets/f99a7c86-6c3e-42cf-b09c-a0c21239122d" />
+   - Click `Build` in the `Product` menu to build the app.
 
       <img width="295" height="627" alt="圖片" src="https://github.com/user-attachments/assets/56d7a8bd-1854-444e-847f-a508bc4cdd0c" />
-5. You can find the app in the files on the left side of the window! Right-click on `BongoCatTyping.app` -> select `Show in finder`
+5. You can find the app in the files on the left side of the window! Right-click on `BongoCatTyping.app` -> select `Show in Finder`.
 
    <img width="305" height="304" alt="圖片" src="https://github.com/user-attachments/assets/89cc7bea-8586-43d8-b1c6-505bfeacca81" />
 
-6. Then copy it to anywhere you want (for example: `Applications`) and keep the path short.
-7. Finally, you can run the app through the command line
+6. Copy the app to your `Applications` folder and open it from there.
+7. When macOS asks for **Input Monitoring** access, turn on `BongoCatTyping` in `System Settings` -> `Privacy & Security` -> `Input Monitoring`. If macOS offers to quit and reopen the app, accept.
+
+Now type in any app, and the cat will type with you!
+
+## Sign with your own Apple ID (optional)
+You can build the app without an Apple developer account. However, macOS may then ask for Input Monitoring access again each time you rebuild. Signing with your own team avoids this, and a free Apple ID is enough.
+
+1. In Xcode, go to `Settings` -> `Accounts` and add your Apple ID.
+2. Select your team, click `Manage Certificates...`, then click `+` -> `Apple Development`.
+3. Find your team ID by running this command. It is the 10-character value after `OU`.
    ```shell
-   /<path-to-app>/BongoCatTyping.app/Contents/MacOS/BongoCatTyping
+   security find-certificate -c "Apple Development" -p | openssl x509 -noout -subject
    ```
-   Substitute `<path-to-app>` with the folder where you put the built app.
-   For example:
-   ```shell
-   /Applications/BongoCatTyping.app/Contents/MacOS/BongoCatTyping
+4. Create a file named `Config/Local.xcconfig` with your team ID:
    ```
-   - There might be some access problems when running the app directly (double-click) due to global key event listening ~~because I didn't buy the Apple developer licence~~.
-   - When running in the terminal, your system might prompt you that you need to grant access to the terminal in Settings. After access is granted, the Bongo Cat app will run as a process inside the terminal and inherit the access of your terminal app.
+   DEVELOPMENT_TEAM = YOURTEAMID
+   ```
+5. Build the app again. If Xcode says the bundle identifier is not available, change it to something unique in the target's `Signing & Capabilities` tab.
+
+`Config/Local.xcconfig` is ignored by git, so your team ID stays on your Mac. Don't choose a team in the `Signing & Capabilities` tab, because Xcode would save it in the project file, which git tracks.
+
+## Troubleshooting
+If the cat doesn't react to your typing, remove `BongoCatTyping` from the `Input Monitoring` list with the `-` button. Then reopen the app and allow access again.
