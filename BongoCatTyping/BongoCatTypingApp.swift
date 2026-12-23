@@ -23,6 +23,9 @@ struct BongoCatTypingApp: App {
 
 // App Delegate to configure window properties
 class AppDelegate: NSObject, NSApplicationDelegate {
+    // Windows already moved to their initial position (held weakly)
+    private let positionedWindows = NSHashTable<NSWindow>.weakObjects()
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
@@ -31,7 +34,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             forName: NSWindow.didBecomeKeyNotification,
             object: nil, queue: .main
         ) { [weak self] note in
-            guard let window = note.object as? NSWindow else { return }
+            guard note.object is NSWindow else { return }
             self?.configureWindows()
         }
     }
@@ -53,11 +56,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             window.standardWindowButton(.miniaturizeButton)?.isHidden = true
             window.standardWindowButton(.zoomButton)?.isHidden = true
             
-            // Position window (e.g., bottom right)
-            if let vf = NSScreen.main?.visibleFrame {
+            // Position window (e.g., bottom right) only once, so it stays where
+            // the user dragged it when the app is focused again
+            if !positionedWindows.contains(window), let vf = NSScreen.main?.visibleFrame {
                 let x = vf.maxX - window.frame.width - 20
                 let y = vf.minY + 50
                 window.setFrameOrigin(NSPoint(x: x, y: y))
+                positionedWindows.add(window)
             }
             
             // Allow clicking through parts of the window (if needed)
