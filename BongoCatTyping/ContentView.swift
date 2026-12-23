@@ -11,6 +11,7 @@ import Cocoa
 
 struct ContentView: View {
     @StateObject private var monitor = KeyBoardMonitor()
+    @AppStorage(CatScale.key) private var scale = CatScale.defaultValue
     @State private var currentFrame = 0
     @State private var isAnimating = false
     @State private var draggingOffset: CGSize = .zero
@@ -19,12 +20,14 @@ struct ContentView: View {
     let frames = ["BothHandsUpTransparent","LeftHandDownTransparent","BothHandsUpTransparent", "RightHandDownTransparent"]
     
     var body: some View {
+        let size = CatScale.size(for: scale)
         ZStack{
             // Transparent background
             Color.clear
             // Pet image
-            Image(frames[currentFrame % frames.count]).resizable().scaledToFit().frame(width: 200, height: 200)
+            Image(frames[currentFrame % frames.count]).resizable().scaledToFit().frame(width: size, height: size)
         }
+        .frame(width: size, height: size)
         .offset(x: position.width + draggingOffset.width,
                 y: position.height + draggingOffset.height)
         .gesture(WindowDragGesture())
