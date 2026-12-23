@@ -17,6 +17,36 @@ You need macOS 15.3 or later.
 
 After an update, you may need to allow Input Monitoring again. If the cat doesn't react, see [Troubleshooting](#troubleshooting).
 
+## Settings
+Drag the cat to put it anywhere on your screen. To open Settings, click the cat, then press `⌘,`.
+
+- **Size**: make the cat smaller or bigger, from 0.5x to 2x.
+- **Character**: switch between Bongo Cat and your own characters.
+
+<img width="400" alt="Settings window with a size slider and a character menu" src="docs/settings.png" />
+
+### Make your own character
+1. In Settings, click `Add…` and enter a name.
+2. Click `Add Images or GIF…`, or drop your files into the image row. A GIF is split into its frames. A character can have 2 to 60 images.
+3. Drag the images into order, and click `×` to remove the ones you don't need.
+4. Set `Images per key press`, and click `Test Key Press` to try it.
+5. Click `Save`.
+
+<img width="520" alt="Character editor with a preview and a row of four Bongo Cat images" src="docs/character-editor.png" />
+
+Each key press plays the next few images and then stops. After the last image, it starts again from the first. For example, Bongo Cat has 4 images and plays 2 per key press:
+
+| Image | Picture |
+|---|---|
+| 1 | Both hands up |
+| 2 | Left hand down |
+| 3 | Both hands up |
+| 4 | Right hand down |
+
+The first key press plays 1-2-3, and the second plays 3-4-1.
+
+Images with the same size and a transparent background look best.
+
 ## How to build the project
 1. Download the source code from this repository.
 2. Install Xcode if you don't have it yet.
